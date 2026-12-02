@@ -8,205 +8,280 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.png" type="image/png">
 <style>
-  /* The Lumen download page (D-050). Same look as the engine's own page:
-     Apple's system greys, grouped lists, one gold accent, and the serif
-     Lumen wordmark. System fonts only: nothing is loaded from elsewhere. */
+  /* The Lumen download page (D-050). Open and quiet, like Apple's product
+     pages: no boxes, white space instead of lines, one gold accent, the
+     serif Lumen wordmark. System fonts only; nothing loaded from elsewhere. */
   :root {
-    --bg: #F2F2F7; --card: #FFFFFF; --text: #1D1D1F; --muted: #6E6E73; --faint: #AEAEB2;
-    --line: rgba(60, 60, 67, 0.16); --fill: rgba(120, 120, 128, 0.12);
-    --tint: #A9832F; --tint-text: #8A6A22; --on-tint: #FFFFFF;
+    --bg: #FFFFFF; --soft: #F5F5F7; --text: #1D1D1F; --muted: #6E6E73; --faint: #A1A1A6;
+    --line: rgba(0, 0, 0, 0.08); --fill: rgba(120, 120, 128, 0.12); --fill-strong: rgba(120, 120, 128, 0.2);
+    --tint: #A9832F; --tint-text: #8A6A22; --on-tint: #FFFFFF; --glow: rgba(214, 179, 106, 0.42);
     --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, sans-serif;
     --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
     --serif: ui-serif, "New York", "Iowan Old Style", Charter, Cambria, Georgia, serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #000000; --card: #1C1C1E; --text: #F5F5F7; --muted: #98989D; --faint: #636366;
-      --line: rgba(84, 84, 88, 0.55); --fill: rgba(120, 120, 128, 0.2);
-      --tint: #D6B36A; --tint-text: #E0C07A; --on-tint: #1C1708;
+      --bg: #000000; --soft: #0E0E10; --text: #F5F5F7; --muted: #A1A1A6; --faint: #6E6E73;
+      --line: rgba(255, 255, 255, 0.1); --fill: rgba(120, 120, 128, 0.22); --fill-strong: rgba(120, 120, 128, 0.32);
+      --tint: #D6B36A; --tint-text: #E0C07A; --on-tint: #1C1708; --glow: rgba(214, 179, 106, 0.3);
     }
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font: 17px/1.5 var(--sans); -webkit-font-smoothing: antialiased;
-  }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
   a { color: var(--tint-text); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  a:focus-visible, button:focus-visible { outline: 3px solid color-mix(in srgb, var(--tint) 55%, transparent); outline-offset: 3px; border-radius: 8px; }
-  .wrap { max-width: 680px; margin: 0 auto; padding: 0 16px; }
+  :focus-visible { outline: 3px solid color-mix(in srgb, var(--tint) 60%, transparent); outline-offset: 3px; border-radius: 10px; }
+  svg { display: block; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
-  header { padding: 22px 0 0; }
-  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); }
-  .brand img { height: 30px; width: auto; }
-  .brand span { font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  /* ------------------------------------------------------------ header */
+  header { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--text); }
+  .brand:hover { text-decoration: none; }
+  .brand img { height: 26px; width: auto; }
+  .brand span { font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: -0.01em; }
+  header nav a { color: var(--text); font-size: 14px; opacity: .8; }
+  header nav a:hover { opacity: 1; text-decoration: none; }
 
-  .hero { text-align: center; padding: 64px 0 56px; }
-  .hero img { height: 112px; width: auto; }
-  .hero h1 {
-    font-family: var(--display); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08;
-    font-size: clamp(34px, 7vw, 52px); margin: 26px auto 14px; max-width: 15ch;
+  /* -------------------------------------------------------------- hero */
+  .hero { text-align: center; padding-top: 88px; padding-bottom: 120px; animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; }
+  .sun { position: relative; width: 120px; height: 120px; margin: 0 auto 40px; display: grid; place-items: center; }
+  .sun::before {
+    content: ""; position: absolute; inset: -60px; border-radius: 50%;
+    background: radial-gradient(closest-side, var(--glow), transparent 72%);
   }
-  .hero p { color: var(--muted); font-size: 19px; margin: 0 auto; max-width: 34em; }
-  .get { margin-top: 30px; display: grid; justify-items: center; gap: 10px; }
-  .download {
-    display: inline-flex; align-items: center; gap: 9px; border: 0; cursor: pointer;
-    background: var(--tint); color: var(--on-tint); font: 600 17px var(--sans);
-    padding: 13px 28px; border-radius: 999px; text-decoration: none;
-    transition: filter .15s, transform .08s;
+  .sun img { position: relative; height: 112px; width: auto; }
+  h1 {
+    font-family: var(--display); font-weight: 700; letter-spacing: -0.035em; line-height: 1.04;
+    font-size: clamp(40px, 7.4vw, 76px); margin: 0 auto; max-width: 12ch;
   }
-  .download:hover { filter: brightness(1.06); text-decoration: none; }
-  .download:active { transform: scale(0.98); }
-  .download svg { width: 19px; height: 19px; }
-  .meta { color: var(--muted); font-size: 14px; }
+  .lede { color: var(--muted); font-size: clamp(18px, 2.2vw, 22px); line-height: 1.45; margin: 24px auto 0; max-width: 31em; }
 
-  section { margin: 0 0 40px; }
-  h2 { font-family: var(--display); font-size: 22px; letter-spacing: -0.02em; margin: 0 0 10px 4px; }
-  .group { background: var(--card); border-radius: 14px; overflow: hidden; }
-  .row { display: flex; gap: 14px; padding: 14px 18px; position: relative; }
-  .row + .row::before { content: ""; position: absolute; top: 0; left: 52px; right: 0; height: .5px; background: var(--line); }
-  .row svg { width: 22px; height: 22px; flex: none; color: var(--muted); margin-top: 1px; }
-  .row b { display: block; font-weight: 600; }
-  .row div { color: var(--muted); font-size: 15px; }
-  .row div b { color: var(--text); font-size: 17px; margin-bottom: 1px; }
-  .n {
-    width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--fill);
-    display: grid; place-items: center; font-size: 13px; font-weight: 600; color: var(--text); margin-top: 1px;
+  .downloads { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 44px; }
+  .get {
+    display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px;
+    background: var(--fill); color: var(--text); font: 600 16px var(--sans);
+    transition: background-color .2s, filter .2s, transform .1s;
   }
-  .note { color: var(--muted); font-size: 14px; margin: 10px 4px 0; }
-  .os { display: block; margin-top: 4px; }
+  .get:hover { background: var(--fill-strong); text-decoration: none; }
+  .get:active { transform: scale(.98); }
+  .get svg { width: 20px; height: 20px; }
+  .get.main { background: var(--tint); color: var(--on-tint); padding: 16px 30px; font-size: 17px; }
+  .get.main:hover { filter: brightness(1.07); }
+  .fine { color: var(--muted); font-size: 14px; margin-top: 18px; }
+
+  /* ------------------------------------------------------------ sections */
+  section { padding: 120px 0; }
+  .soft { background: var(--soft); }
+  h2 {
+    font-family: var(--display); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1;
+    font-size: clamp(30px, 4.6vw, 48px); margin: 0 auto; text-align: center; max-width: 16ch;
+  }
+  .intro { color: var(--muted); text-align: center; font-size: 19px; margin: 18px auto 0; max-width: 32em; }
+
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; margin-top: 80px; }
+  .trio svg { width: 30px; height: 30px; color: var(--tint); }
+  .trio h3 { font-family: var(--display); font-size: 21px; letter-spacing: -0.02em; margin: 20px 0 8px; }
+  .trio p { margin: 0; color: var(--muted); font-size: 16px; }
+
+  /* The privacy line: said once, large, in the wordmark's serif. */
+  .promise { text-align: center; }
+  .promise p.big {
+    font-family: var(--serif); font-weight: 500; letter-spacing: -0.015em; line-height: 1.18;
+    font-size: clamp(30px, 4.6vw, 50px); margin: 0 auto; max-width: 17ch;
+  }
+  .promise p.small { color: var(--muted); font-size: 18px; margin: 26px auto 0; max-width: 30em; }
+
+  /* -------------------------------------------------------------- install */
+  .systems { display: flex; justify-content: center; margin-top: 40px; }
+  .seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--fill); }
+  .seg button {
+    display: inline-flex; align-items: center; gap: 7px; border: 0; background: none; cursor: pointer;
+    font: 500 15px var(--sans); color: var(--muted); padding: 8px 18px; border-radius: 999px;
+    transition: background-color .2s, color .2s;
+  }
+  .seg button svg { width: 16px; height: 16px; }
+  .seg button[aria-pressed="true"] { background: var(--bg); color: var(--text); box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
+  .steps { list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; counter-reset: step; }
+  .steps li { counter-increment: step; }
+  .steps li::before {
+    content: counter(step); display: block; font-family: var(--serif); font-size: 56px; line-height: 1;
+    color: var(--tint); font-weight: 400; margin-bottom: 18px;
+  }
+  .steps h3 { font-family: var(--display); font-size: 21px; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .steps p { margin: 0; color: var(--muted); font-size: 16px; }
   kbd { font: inherit; font-weight: 600; color: var(--text); }
+  .needs { text-align: center; color: var(--muted); font-size: 15px; margin: 72px auto 0; max-width: 40em; }
 
-  .new ul { margin: 0; padding: 4px 18px 14px 38px; }
-  .new li { margin: 8px 0; }
-  .new li::marker { color: var(--tint); }
-  .new .head { padding: 14px 18px 2px; color: var(--muted); font-size: 15px; }
+  /* ------------------------------------------------------------ what's new */
+  .new-inner { max-width: 620px; margin: 0 auto; }
+  .new h2 { text-align: left; margin: 0; font-size: clamp(24px, 3vw, 30px); max-width: none; }
+  .new .when { color: var(--muted); font-size: 15px; margin-top: 6px; }
+  .new ul { list-style: none; margin: 28px 0 0; padding: 0; }
+  .new li { padding: 14px 0; color: var(--muted); }
+  .new li + li { border-top: 1px solid var(--line); }
+  .new .all { margin-top: 22px; font-size: 15px; }
 
-  footer { color: var(--faint); font-size: 13px; text-align: center; padding: 8px 0 48px; }
+  footer { border-top: 1px solid var(--line); color: var(--faint); font-size: 13px; padding: 28px 0 44px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   footer a { color: var(--muted); }
 
-  @media (max-width: 520px) {
-    .hero { padding: 44px 0 40px; }
-    .hero img { height: 88px; }
-    .hero p { font-size: 17px; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  @media (max-width: 760px) {
+    .wrap { padding: 0 20px; }
+    .hero { padding-top: 56px; padding-bottom: 88px; }
+    section { padding: 88px 0; }
+    .trio, .steps { grid-template-columns: 1fr; gap: 44px; margin-top: 56px; }
+    .steps { margin-top: 48px; }
+    .get { width: 100%; max-width: 340px; justify-content: center; }
+    .seg button { padding: 8px 13px; }
   }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <a class="brand" href="./"><img src="logo.svg" alt=""><span>Lumen</span></a>
+    <nav><a href="#install">Download</a></nav>
   </header>
+</div>
 
-  <main>
-    <div class="hero">
-      <img src="logo.svg" alt="">
-      <h1>Your daily news, summarised on your own computer.</h1>
-      <p>Lumen Engine reads the news sites you choose in English, Malay and Chinese, groups the same story across sites, summarises it with an AI model that runs on your computer, and sends the digest to the Lumen News app on your phone.</p>
-      <div class="get">
-        <a class="download" id="download" href="https://github.com/Ghostgmyt/lumen-engine-releases/releases/latest/download/LumenEngine.zip">
-          <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>
-          <span id="download-label">Download Lumen Engine</span>
-        </a>
-        <div class="meta" id="meta">Free. One download for Windows, Mac and Linux.</div>
+<main>
+  <div class="wrap hero">
+    <div class="sun"><img src="logo.svg" alt=""></div>
+    <h1>Your news, summarised on your computer.</h1>
+    <p class="lede">Lumen Engine reads the sites you follow, turns each day into a short digest, and sends it to the Lumen News app on your phone.</p>
+    <div class="downloads" id="downloads">
+      <a class="get" data-os="windows" href="https://github.com/Ghostgmyt/lumen-engine-releases/releases/latest/download/LumenEngine.zip"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M104,144v51.64a8,8,0,0,1-8,8,8.54,8.54,0,0,1-1.43-.13l-64-11.64A8,8,0,0,1,24,184V144a8,8,0,0,1,8-8H96A8,8,0,0,1,104,144Zm-2.87-89.78a8,8,0,0,0-6.56-1.73l-64,11.64A8,8,0,0,0,24,72v40a8,8,0,0,0,8,8H96a8,8,0,0,0,8-8V60.36A8,8,0,0,0,101.13,54.22ZM208,136H128a8,8,0,0,0-8,8v57.45a8,8,0,0,0,6.57,7.88l80,14.54A7.61,7.61,0,0,0,208,224a8,8,0,0,0,8-8V144A8,8,0,0,0,208,136Zm5.13-102.14a8,8,0,0,0-6.56-1.73l-80,14.55A8,8,0,0,0,120,54.55V112a8,8,0,0,0,8,8h80a8,8,0,0,0,8-8V40A8,8,0,0,0,213.13,33.86Z"/></svg><span>Windows</span></a>
+      <a class="get" data-os="mac" href="https://github.com/Ghostgmyt/lumen-engine-releases/releases/latest/download/LumenEngine.zip"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128.23,30A40,40,0,0,1,167,0h1a8,8,0,0,1,0,16h-1a24,24,0,0,0-23.24,18,8,8,0,1,1-15.5-4ZM223.3,169.59a8.07,8.07,0,0,0-2.8-3.4C203.53,154.53,200,134.64,200,120c0-17.67,13.47-33.06,21.5-40.67a8,8,0,0,0,0-11.62C208.82,55.74,187.82,48,168,48a72.23,72.23,0,0,0-40,12.13,71.56,71.56,0,0,0-90.71,9.09A74.63,74.63,0,0,0,16,123.4a127,127,0,0,0,40.14,89.73A39.8,39.8,0,0,0,83.59,224h87.68a39.84,39.84,0,0,0,29.12-12.57,125,125,0,0,0,17.82-24.6C225.23,174,224.33,172,223.3,169.59Z"/></svg><span>Mac</span></a>
+      <a class="get" data-os="linux" href="https://github.com/Ghostgmyt/lumen-engine-releases/releases/latest/download/LumenEngine.zip"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M161.22,209.74a4,4,0,0,1-3.31,6.26H98.1a4,4,0,0,1-3.31-6.26,40,40,0,0,1,66.43,0Zm68.93,3.37a8.29,8.29,0,0,1-6.43,2.89H184.56a4,4,0,0,1-3.76-2.65,56,56,0,0,0-105.59,0A4,4,0,0,1,71.45,216H32.23a8.2,8.2,0,0,1-6.42-2.93A8,8,0,0,1,25.75,203c.06-.07,7.64-9.78,15.12-28.72C47.77,156.8,56,127.64,56,88a72,72,0,0,1,144,0c0,39.64,8.23,68.8,15.13,86.28,7.48,18.94,15.06,28.65,15.13,28.74A8,8,0,0,1,230.15,213.11ZM88,100a12,12,0,1,0,12-12A12,12,0,0,0,88,100Zm79.16,32.42a8,8,0,0,0-10.73-3.58L128,143.06,99.58,128.84a8,8,0,0,0-7.15,14.32l32,16a8,8,0,0,0,7.15,0l32-16A8,8,0,0,0,167.16,132.42ZM168,100a12,12,0,1,0-12,12A12,12,0,0,0,168,100Z"/></svg><span>Linux</span></a>
+    </div>
+    <p class="fine" id="fine">Free. The setup takes 5 to 20 minutes.</p>
+  </div>
+
+  <section class="soft">
+    <div class="wrap">
+      <h2>A digest made for you, every morning.</h2>
+      <div class="trio">
+        <div><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M106.91,149.09A71.53,71.53,0,0,1,128,200a8,8,0,0,1-16,0,56,56,0,0,0-56-56,8,8,0,0,1,0-16A71.53,71.53,0,0,1,106.91,149.09ZM56,80a8,8,0,0,0,0,16A104,104,0,0,1,160,200a8,8,0,0,0,16,0A120,120,0,0,0,56,80Zm118.79,1.21A166.9,166.9,0,0,0,56,32a8,8,0,0,0,0,16A151,151,0,0,1,163.48,92.52,151,151,0,0,1,208,200a8,8,0,0,0,16,0A166.9,166.9,0,0,0,174.79,81.21ZM60,184a12,12,0,1,0,12,12A12,12,0,0,0,60,184Z"/></svg>
+          <h3>Reads your sources</h3>
+          <p>The news sites you choose, in English, Malay and Chinese, with or without a feed. Your own rules decide what to skip and what comes first.</p></div>
+        <div><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/></svg>
+          <h3>Finds the story</h3>
+          <p>The same story from different sites becomes one summary, and every sentence points to the articles it came from.</p></div>
+        <div><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M201.89,54.66A103.43,103.43,0,0,0,128.79,24H128A104,104,0,0,0,24,128v56a24,24,0,0,0,24,24H64a24,24,0,0,0,24-24V144a24,24,0,0,0-24-24H40.36A88,88,0,0,1,128,40h.67a87.71,87.71,0,0,1,87,80H192a24,24,0,0,0-24,24v40a24,24,0,0,0,24,24h16a24,24,0,0,0,24-24V128A103.41,103.41,0,0,0,201.89,54.66ZM64,136a8,8,0,0,1,8,8v40a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V136Zm152,48a8,8,0,0,1-8,8H192a8,8,0,0,1-8-8V144a8,8,0,0,1,8-8h24Z"/></svg>
+          <h3>Brings it to your phone</h3>
+          <p>The digest arrives in the Lumen News app through your own Google Drive or iCloud, ready to read or to listen to.</p></div>
       </div>
     </div>
+  </section>
 
-    <section>
-      <h2>What you need</h2>
-      <div class="group">
-        <div class="row"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H208a8,8,0,0,1,8,8Zm-48,48a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,224Z"/></svg>
-          <div><b>A Windows, Mac or Linux computer</b>With 8 GB of memory or more. A graphics card is not needed.</div></div>
-        <div class="row"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,64H32A16,16,0,0,0,16,80v96a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V80A16,16,0,0,0,224,64Zm0,112H32V80H224v96Zm-24-48a12,12,0,1,1-12-12A12,12,0,0,1,200,128Z"/></svg>
-          <div><b>About 6 GB of free space</b>Mostly for the AI model, downloaded once during the setup.</div></div>
-        <div class="row"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M160,40A88.09,88.09,0,0,0,81.29,88.67,64,64,0,1,0,72,216h88a88,88,0,0,0,0-176Zm0,160H72a48,48,0,0,1,0-96c1.1,0,2.2,0,3.29.11A88,88,0,0,0,72,128a8,8,0,0,0,16,0,72,72,0,1,1,72,72Z"/></svg>
-          <div><b>Google Drive or iCloud Drive for desktop</b>The digest reaches your phone through your own cloud folder. There is no Lumen account and no Lumen server.</div></div>
-        <div class="row"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M176,16H80A24,24,0,0,0,56,40V216a24,24,0,0,0,24,24h96a24,24,0,0,0,24-24V40A24,24,0,0,0,176,16ZM72,64H184V192H72Zm8-32h96a8,8,0,0,1,8,8v8H72V40A8,8,0,0,1,80,32Zm96,192H80a8,8,0,0,1-8-8v-8H184v8A8,8,0,0,1,176,224Z"/></svg>
-          <div><b>The Lumen News app</b>For iPhone and Android, currently in testing. It reads the digest aloud, also with the screen locked.</div></div>
+  <section class="promise">
+    <div class="wrap">
+      <p class="big">The AI lives on your computer, not in someone else&rsquo;s cloud.</p>
+      <p class="small">No account to create, no articles sent to an AI company, and everything Lumen collects is deleted after 30 days.</p>
+    </div>
+  </section>
+
+  <section class="soft" id="install">
+    <div class="wrap">
+      <h2>Set up in three steps.</h2>
+      <div class="systems">
+        <div class="seg" role="group" aria-label="Your computer">
+          <button type="button" data-os="windows" aria-pressed="true"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M104,144v51.64a8,8,0,0,1-8,8,8.54,8.54,0,0,1-1.43-.13l-64-11.64A8,8,0,0,1,24,184V144a8,8,0,0,1,8-8H96A8,8,0,0,1,104,144Zm-2.87-89.78a8,8,0,0,0-6.56-1.73l-64,11.64A8,8,0,0,0,24,72v40a8,8,0,0,0,8,8H96a8,8,0,0,0,8-8V60.36A8,8,0,0,0,101.13,54.22ZM208,136H128a8,8,0,0,0-8,8v57.45a8,8,0,0,0,6.57,7.88l80,14.54A7.61,7.61,0,0,0,208,224a8,8,0,0,0,8-8V144A8,8,0,0,0,208,136Zm5.13-102.14a8,8,0,0,0-6.56-1.73l-80,14.55A8,8,0,0,0,120,54.55V112a8,8,0,0,0,8,8h80a8,8,0,0,0,8-8V40A8,8,0,0,0,213.13,33.86Z"/></svg>Windows</button>
+          <button type="button" data-os="mac" aria-pressed="false"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128.23,30A40,40,0,0,1,167,0h1a8,8,0,0,1,0,16h-1a24,24,0,0,0-23.24,18,8,8,0,1,1-15.5-4ZM223.3,169.59a8.07,8.07,0,0,0-2.8-3.4C203.53,154.53,200,134.64,200,120c0-17.67,13.47-33.06,21.5-40.67a8,8,0,0,0,0-11.62C208.82,55.74,187.82,48,168,48a72.23,72.23,0,0,0-40,12.13,71.56,71.56,0,0,0-90.71,9.09A74.63,74.63,0,0,0,16,123.4a127,127,0,0,0,40.14,89.73A39.8,39.8,0,0,0,83.59,224h87.68a39.84,39.84,0,0,0,29.12-12.57,125,125,0,0,0,17.82-24.6C225.23,174,224.33,172,223.3,169.59Z"/></svg>Mac</button>
+          <button type="button" data-os="linux" aria-pressed="false"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M161.22,209.74a4,4,0,0,1-3.31,6.26H98.1a4,4,0,0,1-3.31-6.26,40,40,0,0,1,66.43,0Zm68.93,3.37a8.29,8.29,0,0,1-6.43,2.89H184.56a4,4,0,0,1-3.76-2.65,56,56,0,0,0-105.59,0A4,4,0,0,1,71.45,216H32.23a8.2,8.2,0,0,1-6.42-2.93A8,8,0,0,1,25.75,203c.06-.07,7.64-9.78,15.12-28.72C47.77,156.8,56,127.64,56,88a72,72,0,0,1,144,0c0,39.64,8.23,68.8,15.13,86.28,7.48,18.94,15.06,28.65,15.13,28.74A8,8,0,0,1,230.15,213.11ZM88,100a12,12,0,1,0,12-12A12,12,0,0,0,88,100Zm79.16,32.42a8,8,0,0,0-10.73-3.58L128,143.06,99.58,128.84a8,8,0,0,0-7.15,14.32l32,16a8,8,0,0,0,7.15,0l32-16A8,8,0,0,0,167.16,132.42ZM168,100a12,12,0,1,0-12,12A12,12,0,0,0,168,100Z"/></svg>Linux</button>
+        </div>
       </div>
-    </section>
+      <ol class="steps">
+        <li><h3>Unzip it</h3><p data-step="1"></p></li>
+        <li><h3>Run the setup</h3><p data-step="2"></p></li>
+        <li><h3>Press Run now</h3><p data-step="3"></p></li>
+      </ol>
+      <p class="needs">You need 8 GB of memory, about 6 GB of free space, and Google Drive or iCloud Drive for desktop. A graphics card is not needed.</p>
+    </div>
+  </section>
 
-    <section>
-      <h2>Install it</h2>
-      <div class="group">
-        <div class="row"><span class="n">1</span>
-          <div><b>Unzip the download</b>On Windows: right-click it and choose Extract All. On a Mac: double-click it. Run the setup from the unzipped folder, not from inside the zip.</div></div>
-        <div class="row"><span class="n">2</span>
-          <div><b>Start the setup</b>
-            <span class="os">Windows: double-click <kbd>Install Lumen Engine (Windows)</kbd>. If Windows says it protected your PC, choose More info, then Run anyway.</span>
-            <span class="os">Mac: right-click <kbd>Install Lumen Engine (Mac)</kbd> and choose Open, then Open again.</span>
-            <span class="os">Linux: run <kbd>bash install-linux.sh</kbd> in the folder.</span></div></div>
-        <div class="row"><span class="n">3</span>
-          <div><b>Wait for the AI model</b>The setup installs Ollama (the free program that runs the model) and downloads the model, about 3 GB. Then the Lumen page opens in your browser.</div></div>
-        <div class="row"><span class="n">4</span>
-          <div><b>Press Run now</b>Your first digest takes the longest. After that, Lumen makes it every night by itself.</div></div>
-      </div>
-      <p class="note">Windows and macOS ask once because the setup is not signed with a paid certificate. The read-me inside the download explains every step.</p>
-    </section>
+  <section class="new" id="whats-new" hidden>
+    <div class="wrap new-inner">
+      <h2 id="whats-new-title">What&rsquo;s new</h2>
+      <div class="when" id="whats-new-date"></div>
+      <ul id="whats-new-list"></ul>
+      <div class="all"><a href="https://github.com/Ghostgmyt/lumen-engine-releases/releases">All versions</a></div>
+    </div>
+  </section>
+</main>
 
-    <section>
-      <h2>It updates itself</h2>
-      <div class="group">
-        <div class="row"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm37.66-101.66a8,8,0,0,1-11.32,11.32L136,107.31V168a8,8,0,0,1-16,0V107.31l-18.34,18.35a8,8,0,0,1-11.32-11.32l32-32a8,8,0,0,1,11.32,0Z"/></svg>
-          <div><b>No need to download it again</b>When a new version is out, Lumen's page says so, with what's new and an Update button. It can also install updates by itself after the nightly digest. Your settings and history are kept, and if a new version does not start, the previous one comes back.</div></div>
-      </div>
-    </section>
-
-    <section class="new" id="whats-new" hidden>
-      <h2 id="whats-new-title">What's new</h2>
-      <div class="group">
-        <div class="head" id="whats-new-date"></div>
-        <ul id="whats-new-list"></ul>
-      </div>
-      <p class="note"><a href="https://github.com/Ghostgmyt/lumen-engine-releases/releases">All versions</a></p>
-    </section>
-
-    <section>
-      <h2>Private by design</h2>
-      <div class="group">
-        <div class="row"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Zm-68-56a12,12,0,1,1-12-12A12,12,0,0,1,140,152Z"/></svg>
-          <div><b>Everything stays on your computer</b>The AI model runs on your own computer. No article, setting or site login is sent to an AI company, and articles are deleted 30 days after publication.</div></div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    Lumen News, a final-year Software Engineering project.
+<footer>
+  <div class="wrap">
+    <span>Lumen News. A final-year Software Engineering project.</span>
     <a href="https://github.com/Ghostgmyt/lumen-engine-releases/releases">Releases</a>
-  </footer>
-</div>
+  </div>
+</footer>
 
 <script>
   "use strict";
-  // The button names the visitor's system (the same zip has all three setups).
+  // One zip holds all three setups; the buttons name the systems so each
+  // person sees theirs, and choosing one shows its install steps.
+  const STEPS = {
+    windows: [
+      "Right-click the download and choose Extract All.",
+      "Open the folder and double-click <kbd>Install Lumen Engine (Windows)</kbd>. If Windows says it protected your PC, choose More info, then Run anyway.",
+      "The setup downloads the AI model (about 3 GB) and opens Lumen. Press Run now for your first digest; after that it runs every night.",
+    ],
+    mac: [
+      "Double-click the download to unzip it.",
+      "Right-click <kbd>Install Lumen Engine (Mac)</kbd> and choose Open, then Open again. macOS asks once because the setup is not from the App Store.",
+      "The setup downloads the AI model (about 3 GB) and opens Lumen. Press Run now for your first digest; after that it runs every night.",
+    ],
+    linux: [
+      "Unzip the download. Install Ollama first if you do not have it, from ollama.com.",
+      "In the unzipped folder, run <kbd>bash install-linux.sh</kbd>.",
+      "The setup downloads the AI model (about 3 GB) and opens Lumen. Press Run now for your first digest; after that it runs every night.",
+    ],
+  };
+  function show(os) {
+    for (const b of document.querySelectorAll(".seg button")) b.setAttribute("aria-pressed", String(b.dataset.os === os));
+    // Fixed text from this page (never from elsewhere), so HTML is safe here.
+    STEPS[os].forEach((html, i) => { document.querySelector(`[data-step="${i + 1}"]`).innerHTML = html; });
+    const NAMES = { windows: "Windows", mac: "Mac", linux: "Linux" };
+    for (const a of document.querySelectorAll(".get")) {
+      a.classList.toggle("main", a.dataset.os === os);
+      a.querySelector("span").textContent = a.dataset.os === os ? `Download for ${NAMES[a.dataset.os]}` : NAMES[a.dataset.os];
+    }
+  }
   const ua = navigator.userAgent;
-  const system = /Windows/i.test(ua) ? "Windows" : /Mac/i.test(ua) && !/iPhone|iPad/i.test(ua) ? "Mac"
-    : /Linux/i.test(ua) && !/Android/i.test(ua) ? "Linux" : null;
-  if (system) document.getElementById("download-label").textContent = `Download for ${system}`;
+  const mine = /Windows/i.test(ua) ? "windows" : /Mac/i.test(ua) && !/iPhone|iPad/i.test(ua) ? "mac"
+    : /Linux/i.test(ua) && !/Android/i.test(ua) ? "linux" : "windows";
+  // The visitor's own system comes first.
+  const row = document.getElementById("downloads");
+  row.prepend(row.querySelector(`[data-os="${mine}"]`));
+  show(mine);
+  for (const b of document.querySelectorAll(".seg button")) b.addEventListener("click", () => show(b.dataset.os));
+  for (const a of document.querySelectorAll(".get")) a.addEventListener("click", () => show(a.dataset.os));
 
-  // The newest version and what's new, from GitHub; the page works without it.
+  // The newest version and what's new, from GitHub's public release
+  // information. Shown as text, never as HTML; the page works without it.
   fetch("https://api.github.com/repos/Ghostgmyt/lumen-engine-releases/releases/latest",
         { headers: { Accept: "application/vnd.github+json" } })
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((release) => {
       const version = String(release.tag_name || "").replace(/^v/, "");
-      const zip = (release.assets || []).find((a) => a.name === "LumenEngine.zip");
-      const size = zip ? ` (${Math.max(1, Math.round(zip.size / 1000))} KB)` : "";
-      const date = release.published_at
-        ? new Date(release.published_at).toLocaleDateString([], { day: "numeric", month: "long", year: "numeric" }) : "";
-      document.getElementById("meta").textContent =
-        `Version ${version}${size}, free. One download for Windows, Mac and Linux.`;
+      document.getElementById("fine").textContent = `Version ${version}. Free. The setup takes 5 to 20 minutes.`;
       const notes = String(release.body || "").split("\n")
         .filter((l) => l.startsWith("- ")).map((l) => l.slice(2).trim()).filter(Boolean);
       if (!notes.length) return;
-      document.getElementById("whats-new-title").textContent = `What's new in ${version}`;
-      document.getElementById("whats-new-date").textContent = date ? `Released ${date}` : "";
+      document.getElementById("whats-new-title").textContent = `What’s new in ${version}`;
+      if (release.published_at) {
+        document.getElementById("whats-new-date").textContent = new Date(release.published_at)
+          .toLocaleDateString([], { day: "numeric", month: "long", year: "numeric" });
+      }
       const list = document.getElementById("whats-new-list");
       for (const n of notes) {
         const li = document.createElement("li");
-        li.textContent = n; // text, never HTML
+        li.textContent = n;
         list.append(li);
       }
       document.getElementById("whats-new").hidden = false;
