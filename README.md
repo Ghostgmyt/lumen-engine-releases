@@ -1,5 +1,7 @@
 # Lumen Engine releases
 
+**Download page: https://ghostgmyt.github.io/lumen-engine-releases/**
+
 Downloads of Lumen Engine, the laptop part of the Lumen News app. The source code is kept elsewhere.
 
 **New install:** open the newest release below, download `LumenEngine-<version>.zip`, unzip it, and follow `READ ME FIRST.txt`.

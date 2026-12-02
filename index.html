@@ -75,6 +75,7 @@
     display: grid; place-items: center; font-size: 13px; font-weight: 600; color: var(--text); margin-top: 1px;
   }
   .note { color: var(--muted); font-size: 14px; margin: 10px 4px 0; }
+  .os { display: block; margin-top: 4px; }
   kbd { font: inherit; font-weight: 600; color: var(--text); }
 
   .new ul { margin: 0; padding: 4px 18px 14px 38px; }
@@ -133,8 +134,10 @@
         <div class="row"><span class="n">1</span>
           <div><b>Unzip the download</b>On Windows: right-click it and choose Extract All. On a Mac: double-click it. Run the setup from the unzipped folder, not from inside the zip.</div></div>
         <div class="row"><span class="n">2</span>
-          <div><b>Start the setup</b>Windows: double-click <kbd>Install Lumen Engine (Windows)</kbd>. If Windows says it protected your PC, choose More info, then Run anyway.
-            Mac: right-click <kbd>Install Lumen Engine (Mac)</kbd> and choose Open. Linux: <kbd>bash install-linux.sh</kbd></div></div>
+          <div><b>Start the setup</b>
+            <span class="os">Windows: double-click <kbd>Install Lumen Engine (Windows)</kbd>. If Windows says it protected your PC, choose More info, then Run anyway.</span>
+            <span class="os">Mac: right-click <kbd>Install Lumen Engine (Mac)</kbd> and choose Open, then Open again.</span>
+            <span class="os">Linux: run <kbd>bash install-linux.sh</kbd> in the folder.</span></div></div>
         <div class="row"><span class="n">3</span>
           <div><b>Wait for the AI model</b>The setup installs Ollama (the free program that runs the model) and downloads the model, about 3 GB. Then the Lumen page opens in your browser.</div></div>
         <div class="row"><span class="n">4</span>
