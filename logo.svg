@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="183 94 658 818">
+  <!-- The Lumen sun, redrawn from the app icon without its background. -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="94" x2="0" y2="912" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EBD6A7"/>
+      <stop offset="1" stop-color="#C39850"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#g)" stroke-linecap="round">
+    <path stroke-width="44" d="M512.0 202.0L512.0 136.0 M667.6 266.4L714.2 219.8 M732.0 422.0L798.0 422.0 M667.6 577.6L714.2 624.2 M512.0 642.0L512.0 708.0 M356.4 577.6L309.8 624.2 M292.0 422.0L226.0 422.0 M356.4 266.4L309.8 219.8"/>
+    <path stroke-width="46" d="M370 782H654M370 868H554"/>
+  </g>
+  <circle cx="512" cy="422" r="138" fill="url(#g)"/>
+</svg>
