@@ -66,6 +66,7 @@
 
   .downloads { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 44px; }
   .get {
+    border: 0; cursor: pointer;
     display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px;
     background: var(--fill); color: var(--text); font: 600 16px var(--sans);
     transition: background-color .2s, filter .2s, transform .1s;
@@ -76,6 +77,9 @@
   .get.main { background: var(--tint); color: var(--on-tint); padding: 16px 30px; font-size: 17px; }
   .get.main:hover { filter: brightness(1.07); }
   .fine { color: var(--muted); font-size: 14px; margin-top: 18px; }
+  .on-phone p { color: var(--text); font-size: 17px; margin: 40px auto 0; max-width: 24em; }
+  .on-phone .downloads { margin-top: 24px; }
+  body.phone #downloads, body.phone #fine, body.phone #top-download { display: none; }
 
   /* ------------------------------------------------------------ sections */
   section { padding: 120px 0; }
@@ -170,6 +174,15 @@
       <a class="get" data-os="linux" href="https://github.com/Ghostgmyt/lumen-engine-releases/releases/latest/download/LumenEngine.zip"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M161.22,209.74a4,4,0,0,1-3.31,6.26H98.1a4,4,0,0,1-3.31-6.26,40,40,0,0,1,66.43,0Zm68.93,3.37a8.29,8.29,0,0,1-6.43,2.89H184.56a4,4,0,0,1-3.76-2.65,56,56,0,0,0-105.59,0A4,4,0,0,1,71.45,216H32.23a8.2,8.2,0,0,1-6.42-2.93A8,8,0,0,1,25.75,203c.06-.07,7.64-9.78,15.12-28.72C47.77,156.8,56,127.64,56,88a72,72,0,0,1,144,0c0,39.64,8.23,68.8,15.13,86.28,7.48,18.94,15.06,28.65,15.13,28.74A8,8,0,0,1,230.15,213.11ZM88,100a12,12,0,1,0,12-12A12,12,0,0,0,88,100Zm79.16,32.42a8,8,0,0,0-10.73-3.58L128,143.06,99.58,128.84a8,8,0,0,0-7.15,14.32l32,16a8,8,0,0,0,7.15,0l32-16A8,8,0,0,0,167.16,132.42ZM168,100a12,12,0,1,0-12,12A12,12,0,0,0,168,100Z"/></svg><span>Linux</span></a>
     </div>
     <p class="fine" id="fine">Free. The setup takes 5 to 20 minutes.</p>
+    <!-- On a phone: Lumen Engine cannot be installed here, so the page offers
+         to travel to the computer instead of a download that leads nowhere. -->
+    <div class="on-phone" id="on-phone" hidden>
+      <p>Lumen Engine installs on a computer, not a phone. Send this page to your computer to set it up there.</p>
+      <div class="downloads">
+        <button type="button" class="get main" id="share"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,112v96a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V112A16,16,0,0,1,56,96H80a8,8,0,0,1,0,16H56v96H200V112H176a8,8,0,0,1,0-16h24A16,16,0,0,1,216,112ZM93.66,69.66,120,43.31V136a8,8,0,0,0,16,0V43.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,69.66Z"/></svg><span>Send to your computer</span></button>
+        <button type="button" class="get" id="copy"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg><span>Copy link</span></button>
+      </div>
+    </div>
   </div>
 
   <section class="soft">
@@ -258,7 +271,7 @@
     // Fixed text from this page (never from elsewhere), so HTML is safe here.
     STEPS[os].forEach((html, i) => { document.querySelector(`[data-step="${i + 1}"]`).innerHTML = html; });
     const NAMES = { windows: "Windows", mac: "Mac", linux: "Linux" };
-    for (const a of document.querySelectorAll(".get")) {
+    for (const a of document.querySelectorAll("#downloads .get")) {
       a.classList.toggle("main", a.dataset.os === os);
       a.querySelector("span").textContent = a.dataset.os === os ? `Download for ${NAMES[a.dataset.os]}` : NAMES[a.dataset.os];
     }
@@ -275,7 +288,39 @@
   row.prepend(row.querySelector(`[data-os="${mine}"]`));
   show(mine);
   for (const b of document.querySelectorAll(".seg button")) b.addEventListener("click", () => show(b.dataset.os));
-  for (const a of document.querySelectorAll(".get")) a.addEventListener("click", () => show(a.dataset.os));
+  for (const a of document.querySelectorAll("#downloads .get")) a.addEventListener("click", () => show(a.dataset.os));
+
+  // On a phone (or tablet) there is nothing to install: the hero offers to
+  // send this page to the computer instead. iPads report themselves as Macs,
+  // so they are recognised by their touch screen.
+  const PAGE = "https://ghostgmyt.github.io/lumen-engine-releases/";
+  const onPhone = /iPhone|iPad|iPod|Android/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (onPhone) {
+    document.body.classList.add("phone");
+    document.getElementById("on-phone").hidden = false;
+  }
+  const copyButton = document.getElementById("copy");
+  async function copyLink() {
+    const label = copyButton.querySelector("span");
+    try {
+      await navigator.clipboard.writeText(PAGE);
+      label.textContent = "Link copied";
+    } catch {
+      label.textContent = PAGE.replace("https://", "");
+    }
+    setTimeout(() => { label.textContent = "Copy link"; }, 2500);
+  }
+  copyButton.addEventListener("click", copyLink);
+  document.getElementById("share").addEventListener("click", async () => {
+    // The phone's own share sheet: AirDrop, Messages, Mail, WhatsApp...
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "Lumen Engine", text: "Install Lumen Engine on this computer:", url: PAGE });
+      } catch { /* closed without sending */ }
+    } else {
+      copyLink();
+    }
+  });
 
   // The newest version and what's new, from GitHub's public release
   // information. Shown as text, never as HTML; the page works without it.
